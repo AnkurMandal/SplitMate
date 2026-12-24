@@ -21,6 +21,7 @@ public class AppDbContext : DbContext
     {
         // Money is always decimal(18,2), and enums are saved as readable text ("Rent", not 0).
         configurationBuilder.Properties<decimal>().HavePrecision(18, 2);
+        configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
         configurationBuilder.Properties<ExpenseCategory>().HaveConversion<string>().HaveMaxLength(20);
         configurationBuilder.Properties<SplitType>().HaveConversion<string>().HaveMaxLength(20);
         configurationBuilder.Properties<InvitationStatus>().HaveConversion<string>().HaveMaxLength(20);
