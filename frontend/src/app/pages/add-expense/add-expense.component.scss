@@ -1,0 +1,12 @@
+.split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+
+  mat-form-field {
+    width: 160px;
+    flex: none;
+  }
+}

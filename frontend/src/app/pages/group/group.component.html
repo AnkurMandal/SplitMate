@@ -1,0 +1,23 @@
+<a routerLink="/groups">&larr; My groups</a>
+
+@if (group(); as group) {
+  <h1>{{ group.name }}</h1>
+
+  <!-- matTabContent creates a tab only when it is opened, so each tab always loads fresh data. -->
+  <mat-tab-group>
+    <mat-tab label="Expenses">
+      <ng-template matTabContent><app-expenses-tab [group]="group" /></ng-template>
+    </mat-tab>
+    <mat-tab label="Payments">
+      <ng-template matTabContent><app-payments-tab [group]="group" /></ng-template>
+    </mat-tab>
+    <mat-tab label="Summary">
+      <ng-template matTabContent><app-summary-tab [group]="group" /></ng-template>
+    </mat-tab>
+    <mat-tab label="Members">
+      <ng-template matTabContent><app-members-tab [group]="group" (invited)="load()" /></ng-template>
+    </mat-tab>
+  </mat-tab-group>
+} @else if (!loading()) {
+  <p class="empty">This group could not be opened.</p>
+}

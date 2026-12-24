@@ -1,0 +1,13 @@
+<mat-toolbar color="primary" class="spread">
+  <a mat-button routerLink="/groups">SplitMate</a>
+  @if (auth.user(); as user) {
+    <span class="row">
+      <small>{{ user.name }}</small>
+      <button mat-button type="button" (click)="auth.logout()">Log out</button>
+    </span>
+  }
+</mat-toolbar>
+
+<main class="page">
+  <router-outlet />
+</main>

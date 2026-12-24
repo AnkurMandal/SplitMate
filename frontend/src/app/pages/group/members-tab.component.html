@@ -1,0 +1,38 @@
+<div class="tab stack">
+  <mat-card>
+    <mat-card-content>
+      <h2>Members</h2>
+      <ul class="plain-list">
+        @for (member of group.members; track member.userId) {
+          <li>
+            <span>{{ member.name }}</span>
+            <span class="muted">{{ member.email }}</span>
+          </li>
+        }
+        @for (email of group.pendingInvitations; track email) {
+          <li>
+            <span>{{ email }}</span>
+            <span class="muted">Invited</span>
+          </li>
+        }
+      </ul>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-content>
+      <h2>Invite a flatmate</h2>
+      <form class="row" [formGroup]="form" #formDirective="ngForm" (ngSubmit)="invite(formDirective)">
+        <mat-form-field class="grow">
+          <mat-label>Flatmate's email</mat-label>
+          <input matInput type="email" formControlName="email" autocomplete="off">
+          @if (form.controls.email.invalid) {
+            <mat-error>Enter a valid email.</mat-error>
+          }
+        </mat-form-field>
+        <button mat-flat-button color="primary" [disabled]="saving()">Invite</button>
+      </form>
+      <p class="muted">No email is sent. They will see the invitation after they log in with this address.</p>
+    </mat-card-content>
+  </mat-card>
+</div>

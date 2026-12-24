@@ -1,0 +1,27 @@
+// The Material header has a fixed height, but long titles need to wrap.
+mat-expansion-panel-header {
+  height: auto;
+  min-height: 64px;
+  padding-block: 12px;
+}
+
+.expense {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  margin-right: 12px;
+}
+
+.expense mat-icon {
+  flex: none;
+}
+
+.title {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.title small {
+  display: block;
+}

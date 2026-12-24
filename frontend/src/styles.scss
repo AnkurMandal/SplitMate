@@ -1,0 +1,122 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$primary: mat.define-palette(mat.$teal-palette, 700);
+$theme: mat.define-light-theme((
+  color: (
+    primary: $primary,
+    accent: $primary,
+    warn: mat.define-palette(mat.$red-palette, 700)
+  ),
+  typography: mat.define-typography-config()
+));
+
+@include mat.all-component-themes($theme);
+@include mat.typography-hierarchy($theme);
+
+:root {
+  --primary: #00796b;
+  --muted: #5f6b69;
+  --line: #dde4e2;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f5f8f7;
+  font-family: Roboto, sans-serif;
+}
+
+a:not([mat-button], [mat-flat-button]) {
+  color: var(--primary);
+}
+
+// Layout helpers shared by the pages.
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.narrow {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.grow {
+  flex: 1 1 200px;
+}
+
+.spread {
+  justify-content: space-between;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.money {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    overflow-wrap: anywhere;
+
+    + li {
+      border-top: 1px solid var(--line);
+    }
+  }
+}
+
+.tab {
+  padding: 24px 2px; // The 2px keeps card shadows from being cut off by the tab.
+}
+
+mat-card h1,
+mat-card h2 {
+  margin-top: 0;
+}
+
+form + p {
+  margin-top: 16px;
+}
+
+// Lighter teal, so "Close" is readable on the dark message bar.
+.mat-mdc-snack-bar-container {
+  --mat-snack-bar-button-color: #80cbc4;
+}
+
+.stack > mat-button-toggle-group {
+  align-self: flex-start;
+}

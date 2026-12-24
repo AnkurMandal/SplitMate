@@ -1,0 +1,101 @@
+<a [routerLink]="['/groups', groupId]">&larr; Back to group</a>
+<h1>Add expense</h1>
+
+@if (group(); as group) {
+  <mat-card>
+    <mat-card-content>
+      <form class="stack" [formGroup]="form" #formDirective="ngForm" (ngSubmit)="submit()">
+        <mat-form-field>
+          <mat-label>Title</mat-label>
+          <input matInput formControlName="title" placeholder="December rent">
+          @if (form.controls.title.invalid) {
+            <mat-error>Enter a title (up to 200 characters).</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="row">
+          <mat-form-field floatLabel="always" class="grow">
+            <mat-label>Amount</mat-label>
+            <span matTextPrefix>₹&nbsp;</span>
+            <input matInput type="number" step="0.01" inputmode="decimal" formControlName="amount">
+            @if (form.controls.amount.invalid) {
+              <mat-error>Enter an amount with at most 2 decimals.</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field class="grow">
+            <mat-label>Date</mat-label>
+            <input matInput type="date" formControlName="date">
+            @if (form.controls.date.invalid) {
+              <mat-error>Choose a date.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="row">
+          <mat-form-field class="grow">
+            <mat-label>Paid by</mat-label>
+            <mat-select formControlName="paidByUserId">
+              @for (member of group.members; track member.userId) {
+                <mat-option [value]="member.userId">{{ member.name }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field class="grow">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="category">
+              @for (category of categories; track category.value) {
+                <mat-option [value]="category.value">{{ category.label }}</mat-option>
+              }
+            </mat-select>
+            @if (form.controls.category.invalid) {
+              <mat-error>Choose a category.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <h2>Split between</h2>
+        <mat-button-toggle-group formControlName="splitType" aria-label="How to split">
+          <mat-button-toggle value="Equal">Equally</mat-button-toggle>
+          <mat-button-toggle value="Custom">Custom amounts</mat-button-toggle>
+        </mat-button-toggle-group>
+
+        <div formArrayName="splits">
+          @for (split of form.controls.splits.controls; track split.value.userId) {
+            <div class="split" [formGroup]="split">
+              <mat-checkbox color="primary" formControlName="included">{{ split.value.name }}</mat-checkbox>
+              @if (isCustom && split.value.included) {
+                <mat-form-field floatLabel="always" subscriptSizing="dynamic">
+                  <mat-label>Share</mat-label>
+                  <span matTextPrefix>₹&nbsp;</span>
+                  <input matInput type="number" step="0.01" inputmode="decimal" formControlName="amount"
+                    [attr.aria-label]="'Share for ' + split.value.name">
+                </mat-form-field>
+              }
+            </div>
+          }
+        </div>
+
+        <p class="muted" aria-live="polite">
+          @if (isCustom) {
+            @if (amountLeft >= 0) {
+              {{ amountLeft | currency }} left to split
+            } @else {
+              {{ -amountLeft | currency }} too much
+            }
+          } @else if (chosenSplits.length > 0 && form.value.amount) {
+            About {{ form.value.amount / chosenSplits.length | currency }} each
+          }
+        </p>
+
+        @if (formDirective.submitted && splitError) {
+          <mat-error role="alert">{{ splitError }}</mat-error>
+        }
+
+        <div class="row">
+          <button mat-flat-button color="primary" [disabled]="saving()">Save expense</button>
+          <a mat-button [routerLink]="['/groups', groupId]">Cancel</a>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+}

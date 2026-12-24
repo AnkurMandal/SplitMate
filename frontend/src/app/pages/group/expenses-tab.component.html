@@ -1,0 +1,42 @@
+<div class="tab stack">
+  <div>
+    <a mat-flat-button color="primary" [routerLink]="['/groups', group.id, 'expenses', 'new']">
+      <mat-icon>add</mat-icon>Add expense
+    </a>
+  </div>
+
+  @if (expenses(); as list) {
+    <mat-accordion>
+      @for (expense of list; track expense.id) {
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <div class="expense">
+              <mat-icon color="primary">{{ categories[expense.category].icon }}</mat-icon>
+              <span class="title">
+                {{ expense.title }}
+                <small class="muted">
+                  {{ expense.date | date: 'd MMM y' }} · {{ categories[expense.category].label }} · paid by {{ expense.paidByName }}
+                </small>
+              </span>
+              <strong class="money">{{ expense.amount | currency }}</strong>
+            </div>
+          </mat-expansion-panel-header>
+
+          <p class="muted">{{ expense.splitType === 'Equal' ? 'Split equally' : 'Split by custom amounts' }}</p>
+          <ul class="plain-list">
+            @for (split of expense.splits; track split.userId) {
+              <li>
+                <span>{{ split.name }}</span>
+                <span class="money">{{ split.amount | currency }}</span>
+              </li>
+            }
+          </ul>
+        </mat-expansion-panel>
+      }
+    </mat-accordion>
+
+    @if (list.length === 0) {
+      <p class="empty">No expenses yet. Add the first one.</p>
+    }
+  }
+</div>

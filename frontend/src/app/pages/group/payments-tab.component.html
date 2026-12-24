@@ -1,0 +1,64 @@
+<div class="tab stack">
+  <mat-card>
+    <mat-card-content>
+      <h2>Mark a payment as settled</h2>
+      @if (otherMembers.length > 0) {
+        <form class="stack" [formGroup]="form" #formDirective="ngForm" (ngSubmit)="submit(formDirective)">
+          <mat-button-toggle-group formControlName="direction" aria-label="Who paid">
+            <mat-button-toggle value="paid">I paid</mat-button-toggle>
+            <mat-button-toggle value="received">I received</mat-button-toggle>
+          </mat-button-toggle-group>
+
+          <div class="row">
+            <mat-form-field class="grow">
+              <mat-label>{{ form.value.direction === 'paid' ? 'Paid to' : 'Received from' }}</mat-label>
+              <mat-select formControlName="otherUserId">
+                @for (member of otherMembers; track member.userId) {
+                  <mat-option [value]="member.userId">{{ member.name }}</mat-option>
+                }
+              </mat-select>
+              @if (form.controls.otherUserId.invalid) {
+                <mat-error>Choose a flatmate.</mat-error>
+              }
+            </mat-form-field>
+            <mat-form-field floatLabel="always" class="grow">
+              <mat-label>Amount</mat-label>
+              <span matTextPrefix>₹&nbsp;</span>
+              <input matInput type="number" step="0.01" inputmode="decimal" formControlName="amount">
+              @if (form.controls.amount.invalid) {
+                <mat-error>Enter an amount with at most 2 decimals.</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <div>
+            <button mat-flat-button color="primary" [disabled]="saving()">Mark as settled</button>
+          </div>
+        </form>
+      } @else {
+        <p class="muted">You are the only member so far. Invite your flatmates in the Members tab.</p>
+      }
+    </mat-card-content>
+  </mat-card>
+
+  @if (settlements(); as list) {
+    <mat-card>
+      <mat-card-content>
+        <h2>Settled payments</h2>
+        <ul class="plain-list">
+          @for (settlement of list; track settlement.id) {
+            <li>
+              <span>
+                {{ settlement.fromName }} paid {{ settlement.toName }}<br>
+                <small class="muted">{{ settlement.settledAt | date: 'd MMM y, h:mm a' }}</small>
+              </span>
+              <strong class="money">{{ settlement.amount | currency }}</strong>
+            </li>
+          } @empty {
+            <li class="empty">No payments yet.</li>
+          }
+        </ul>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

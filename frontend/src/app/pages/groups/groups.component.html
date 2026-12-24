@@ -1,0 +1,49 @@
+<div class="stack">
+  @for (invitation of invitations(); track invitation.id) {
+    <mat-card>
+      <mat-card-content>
+        <div class="row spread">
+          <span><strong>{{ invitation.invitedBy }}</strong> invited you to <strong>{{ invitation.groupName }}</strong></span>
+          <span class="row">
+            <button mat-button type="button" [disabled]="saving()" (click)="answer(invitation, 'decline')">Decline</button>
+            <button mat-flat-button type="button" color="primary" [disabled]="saving()" (click)="answer(invitation, 'accept')">Accept</button>
+          </span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <h1>My groups</h1>
+
+  @if (groups(); as list) {
+    <mat-card>
+      <mat-card-content>
+        <ul class="plain-list">
+          @for (group of list; track group.id) {
+            <li>
+              <a [routerLink]="['/groups', group.id]">{{ group.name }}</a>
+              <span class="muted">{{ group.memberCount }} {{ group.memberCount === 1 ? 'member' : 'members' }}</span>
+            </li>
+          } @empty {
+            <li class="empty">You have no groups yet. Create one for your flat below.</li>
+          }
+        </ul>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <mat-card>
+    <mat-card-content>
+      <form class="row" [formGroup]="form" (ngSubmit)="create()">
+        <mat-form-field class="grow">
+          <mat-label>New group name</mat-label>
+          <input matInput formControlName="name" placeholder="Flat 12">
+          @if (form.controls.name.invalid) {
+            <mat-error>Enter a name (up to 100 characters).</mat-error>
+          }
+        </mat-form-field>
+        <button mat-flat-button color="primary" [disabled]="saving()"><mat-icon>add</mat-icon>Create group</button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

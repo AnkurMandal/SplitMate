@@ -1,0 +1,66 @@
+<div class="tab stack">
+  <div class="row spread">
+    <button mat-icon-button type="button" aria-label="Previous month" (click)="changeMonth(-1)">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <h2 aria-live="polite">{{ month() | date: 'MMMM y' }}</h2>
+    <button mat-icon-button type="button" aria-label="Next month" (click)="changeMonth(1)">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  </div>
+
+  @if (summary(); as summary) {
+    <mat-card>
+      <mat-card-content>
+        <span class="muted">Total spent</span>
+        <div class="total">{{ summary.totalSpent | currency }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    @if (summary.byCategory.length > 0) {
+      <mat-card>
+        <mat-card-content>
+          <h2>By category</h2>
+          <ul class="chart">
+            @for (item of summary.byCategory; track item.category) {
+              <li>
+                <span>{{ categories[item.category].label }}</span>
+                <span class="money">
+                  {{ item.amount | currency }}
+                  <span class="muted">({{ item.amount / summary.totalSpent | percent: '1.0-1' }})</span>
+                </span>
+                <div class="bar" [style.width.%]="barWidth(item.amount, summary)"></div>
+              </li>
+            }
+          </ul>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-content>
+          <h2>By person</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Paid</th>
+                <th scope="col">Own share</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (person of summary.byPerson; track person.userId) {
+                <tr>
+                  <th scope="row">{{ person.name }}</th>
+                  <td class="money">{{ person.paid | currency }}</td>
+                  <td class="money">{{ person.share | currency }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </mat-card-content>
+      </mat-card>
+    } @else {
+      <p class="empty">No expenses in this month.</p>
+    }
+  }
+</div>
