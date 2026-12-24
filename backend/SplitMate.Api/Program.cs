@@ -103,3 +103,6 @@ app.UseAuthorization();  // Are you allowed? Needs the answer from the line abov
 app.MapControllers().RequireAuthorization();
 
 app.Run();
+
+// Makes the Program class public, so the tests can start the API.
+public partial class Program;
