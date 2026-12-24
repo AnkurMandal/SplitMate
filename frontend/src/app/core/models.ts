@@ -73,6 +73,17 @@ export interface Settlement extends CreateSettlement {
   settledAt: string;
 }
 
+export interface Balances {
+  members: { userId: number; name: string; balance: number }[]; // Above zero: gets money back.
+  payments: Payment[];
+}
+
+// A payment that still has to be made.
+export interface Payment extends CreateSettlement {
+  fromName: string;
+  toName: string;
+}
+
 export interface MonthlySummary {
   year: number;
   month: number;

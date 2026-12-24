@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { CreateExpense, CreateSettlement, Expense, MonthlySummary, Settlement } from './models';
+import { Balances, CreateExpense, CreateSettlement, Expense, MonthlySummary, Settlement } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class ExpenseService {
@@ -12,6 +12,10 @@ export class ExpenseService {
 
   addExpense(groupId: number, expense: CreateExpense) {
     return this.http.post<Expense>(`/api/groups/${groupId}/expenses`, expense);
+  }
+
+  getBalances(groupId: number) {
+    return this.http.get<Balances>(`/api/groups/${groupId}/balances`);
   }
 
   getSettlements(groupId: number) {

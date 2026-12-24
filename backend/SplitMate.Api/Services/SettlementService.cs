@@ -7,6 +7,7 @@ namespace SplitMate.Api.Services;
 
 public class SettlementService(
     ISettlementRepository settlements,
+    BalanceService balanceService,
     GroupAccess groupAccess,
     ICurrentUser currentUser)
 {
@@ -33,6 +34,12 @@ public class SettlementService(
             throw new ForbiddenException("Only the payer or the receiver can mark a payment as settled.");
 
         Money.EnsureTwoDecimals(request.Amount!.Value);
+
+        // Also stops the same payment being recorded twice, once by the payer and once by the receiver.
+        var balances = await balanceService.CalculateAsync(group);
+        var owed = Math.Max(0, -balances[fromUserId]);
+        if (request.Amount > owed)
+            throw new BadRequestException($"This payment is more than the payer still owes ({owed:0.00}).");
 
         var settlement = new Settlement
         {

@@ -1,0 +1,49 @@
+@if (balances(); as balances) {
+  <div class="tab stack">
+    <mat-card>
+      <mat-card-content>
+        <h2>Who pays whom</h2>
+        @if (balances.payments.length > 0) {
+          <p class="muted">Debts are simplified, so these are the fewest payments that settle everything.</p>
+        }
+        <ul class="plain-list">
+          @for (payment of balances.payments; track payment.fromUserId + '-' + payment.toUserId) {
+            <li>
+              <span>
+                {{ payment.fromName }} pays {{ payment.toName }}
+                <strong class="money">{{ payment.amount | currency }}</strong>
+              </span>
+              @if (isMine(payment)) {
+                <button mat-stroked-button type="button" color="primary" [disabled]="saving()" (click)="settle(payment)">
+                  Mark as settled
+                </button>
+              }
+            </li>
+          } @empty {
+            <li class="empty">All settled up. Nobody owes anything.</li>
+          }
+        </ul>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-content>
+        <h2>Balances</h2>
+        <ul class="plain-list">
+          @for (member of balances.members; track member.userId) {
+            <li>
+              <span>{{ member.name }}</span>
+              @if (member.balance > 0) {
+                <span>gets back <strong class="money">{{ member.balance | currency }}</strong></span>
+              } @else if (member.balance < 0) {
+                <span>owes <strong class="money">{{ -member.balance | currency }}</strong></span>
+              } @else {
+                <span class="muted">settled up</span>
+              }
+            </li>
+          }
+        </ul>
+      </mat-card-content>
+    </mat-card>
+  </div>
+}

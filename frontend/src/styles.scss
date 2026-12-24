@@ -97,6 +97,10 @@ a:not([mat-button], [mat-flat-button]) {
       border-top: 1px solid var(--line);
     }
   }
+
+  button {
+    flex: none; // Keeps the button text on one line on small screens.
+  }
 }
 
 .tab {

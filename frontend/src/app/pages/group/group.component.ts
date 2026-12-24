@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { GroupService } from '../../core/group.service';
 import { GroupDetails } from '../../core/models';
+import { BalancesTabComponent } from './balances-tab.component';
 import { ExpensesTabComponent } from './expenses-tab.component';
 import { MembersTabComponent } from './members-tab.component';
 import { PaymentsTabComponent } from './payments-tab.component';
@@ -16,6 +17,7 @@ import { SummaryTabComponent } from './summary-tab.component';
     RouterLink,
     MatTabsModule,
     ExpensesTabComponent,
+    BalancesTabComponent,
     PaymentsTabComponent,
     SummaryTabComponent,
     MembersTabComponent
